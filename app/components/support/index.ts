@@ -1,0 +1,6 @@
+export { default as ListeTickets } from './ListeTickets'
+export { default as DetailTicket } from './DetailTicket'
+export { default as ChatEnDirect } from './ChatEnDirect'
+export { default as FAQAdmin } from './FAQAdmin'
+export { default as Statistiques } from './Statistiques'
+export { default as ChatWhatsApp } from './ChatWhatsApp'
