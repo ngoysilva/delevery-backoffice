@@ -58,6 +58,39 @@ export async function fetchApi<T>(
 }
 
 /**
+ * Upload de fichier via multipart/form-data
+ */
+export async function uploadFile(
+  file: File,
+  folder = 'general',
+): Promise<ApiResponse<{ url: string; key: string }>> {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/upload?folder=${encodeURIComponent(folder)}`, {
+      method: 'POST',
+      body: formData,
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new ApiError(
+        data.message || 'Erreur lors de l\'upload',
+        response.status,
+        data
+      );
+    }
+
+    return data;
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new ApiError('Erreur de connexion au serveur');
+  }
+}
+
+/**
  * Helpers pour les méthodes HTTP
  */
 export const api = {

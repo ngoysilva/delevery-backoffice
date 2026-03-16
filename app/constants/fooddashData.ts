@@ -1,12 +1,12 @@
 import { FoodCategory, FoodItem, CartItem, FoodOrder, Promo, PaymentMethod } from '@/app/types';
 
 export const CATEGORIES_DATA: FoodCategory[] = [
-  { _id: '1', nom: 'Continental', image: 'https://cdn.fooddash.com/categories/continental.jpg', createdAt: '2026-02-01T10:00:00Z' },
-  { _id: '2', nom: 'Asiatique', image: 'https://cdn.fooddash.com/categories/asian.jpg', createdAt: '2026-02-01T10:00:00Z' },
-  { _id: '3', nom: 'Fast Food', image: 'https://cdn.fooddash.com/categories/fastfood.jpg', createdAt: '2026-02-01T10:00:00Z' },
-  { _id: '4', nom: 'Desserts', image: 'https://cdn.fooddash.com/categories/desserts.jpg', createdAt: '2026-02-01T10:00:00Z' },
-  { _id: '5', nom: 'Boissons', image: 'https://cdn.fooddash.com/categories/drinks.jpg', createdAt: '2026-02-01T10:00:00Z' },
-  { _id: '6', nom: 'Africain', image: 'https://cdn.fooddash.com/categories/african.jpg', createdAt: '2026-02-01T10:00:00Z' },
+  { _id: '1', nom: 'Continental', image: 'https://cdn.fooddash.com/categories/continental.jpg', status: 'active', foodCount: 2, createdAt: '2026-02-01T10:00:00Z' },
+  { _id: '2', nom: 'Asiatique', image: 'https://cdn.fooddash.com/categories/asian.jpg', status: 'active', foodCount: 1, createdAt: '2026-02-01T10:00:00Z' },
+  { _id: '3', nom: 'Fast Food', image: 'https://cdn.fooddash.com/categories/fastfood.jpg', status: 'active', foodCount: 1, createdAt: '2026-02-01T10:00:00Z' },
+  { _id: '4', nom: 'Desserts', image: 'https://cdn.fooddash.com/categories/desserts.jpg', status: 'inactive', foodCount: 0, createdAt: '2026-02-01T10:00:00Z' },
+  { _id: '5', nom: 'Boissons', image: 'https://cdn.fooddash.com/categories/drinks.jpg', status: 'inactive', foodCount: 0, createdAt: '2026-02-01T10:00:00Z' },
+  { _id: '6', nom: 'Africain', image: 'https://cdn.fooddash.com/categories/african.jpg', status: 'suspended', foodCount: 1, createdAt: '2026-02-01T10:00:00Z' },
 ];
 
 export const FOOD_ITEMS_DATA: FoodItem[] = [
@@ -39,9 +39,9 @@ export const PROMOS_DATA: Promo[] = [
 ];
 
 export const PAYMENT_METHODS_DATA: PaymentMethod[] = [
-  { _id: 'pm1', name: 'M-Pesa', color: '#4CAF50', type: 'mobile_money', isActive: true, createdAt: '2026-01-01T10:00:00Z' },
-  { _id: 'pm2', name: 'Airtel Money', color: '#E53935', type: 'mobile_money', isActive: true, createdAt: '2026-01-01T10:00:00Z' },
-  { _id: 'pm3', name: 'Orange Money', color: '#FF9800', type: 'mobile_money', isActive: true, createdAt: '2026-01-01T10:00:00Z' },
-  { _id: 'pm4', name: 'Visa', color: '#1A237E', type: 'card', isActive: false, createdAt: '2026-01-01T10:00:00Z' },
-  { _id: 'pm5', name: 'Cash', color: '#795548', type: 'cash', isActive: true, createdAt: '2026-01-01T10:00:00Z' },
+  { _id: 'pm1', name: 'M-Pesa', logo: '', type: 'mobile_money', country: 'Congo', countryCode: '+243', isActive: true, createdAt: '2026-01-01T10:00:00Z' },
+  { _id: 'pm2', name: 'Airtel Money', logo: '', type: 'mobile_money', country: 'Congo', countryCode: '+243', isActive: true, createdAt: '2026-01-01T10:00:00Z' },
+  { _id: 'pm3', name: 'Orange Money', logo: '', type: 'mobile_money', country: 'Congo', countryCode: '+243', isActive: true, createdAt: '2026-01-01T10:00:00Z' },
+  { _id: 'pm4', name: 'Visa', logo: '', type: 'card', country: '', countryCode: '', isActive: false, createdAt: '2026-01-01T10:00:00Z' },
+  { _id: 'pm5', name: 'Cash', logo: '', type: 'cash', country: '', countryCode: '', isActive: true, createdAt: '2026-01-01T10:00:00Z' },
 ];

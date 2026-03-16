@@ -1,12 +1,10 @@
 'use client';
 
 import { useState } from 'react';
+import { toast } from 'react-toastify';
 import { User, RoleCard } from '@/app/types';
 import { USERS_DATA, ROLE_CARDS } from '@/app/constants';
 
-/**
- * Hook pour gérer les utilisateurs
- */
 export function useUsers() {
   const [users, setUsers] = useState<User[]>(USERS_DATA);
   const [roleCards] = useState<RoleCard[]>(ROLE_CARDS);
@@ -19,24 +17,29 @@ export function useUsers() {
       id: Date.now().toString(),
     };
     setUsers([...users, newUser]);
+    toast.success('Utilisateur ajouté avec succès');
   };
 
   const updateUser = (id: string, updates: Partial<User>) => {
-    setUsers(users.map(u => 
+    setUsers(users.map(u =>
       u.id === id ? { ...u, ...updates } : u
     ));
+    toast.success('Utilisateur modifié avec succès');
   };
 
   const deleteUser = (id: string) => {
     setUsers(users.filter(u => u.id !== id));
+    toast.success('Utilisateur supprimé avec succès');
   };
 
   const toggleUserStatus = (id: string) => {
-    setUsers(users.map(u => 
-      u.id === id 
-        ? { ...u, status: u.status === 'Active' ? 'Inactive' : 'Active' } 
+    const user = users.find(u => u.id === id);
+    setUsers(users.map(u =>
+      u.id === id
+        ? { ...u, status: u.status === 'Active' ? 'Inactive' : 'Active' }
         : u
     ));
+    toast.success(user?.status === 'Active' ? 'Utilisateur désactivé' : 'Utilisateur activé');
   };
 
   const filterByRole = (role: string) => {

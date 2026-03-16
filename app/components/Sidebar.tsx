@@ -2,18 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { 
-  LayoutDashboard, 
-  Settings,
-  ChevronDown,
-  X,
-  LayoutGrid,
-  UtensilsCrossed,
-  ShoppingCart,
-  ClipboardList,
-  Tag,
-  CreditCard
-} from 'lucide-react';
+import { FiChevronDown, FiX } from 'react-icons/fi';
+import { MdDashboard, MdSettings, MdGridOn, MdRestaurant, MdList, MdLocalOffer, MdCreditCard, MdLocalShipping } from 'react-icons/md';
 
 const DRAWER_WIDTH = 280;
 
@@ -23,13 +13,14 @@ interface SidebarProps {
 }
 
 const menuItems = [
-  { text: 'Dashboard', icon: LayoutDashboard, href: '/dashboard' },
-  { text: 'Catégories', icon: LayoutGrid, href: '/categories' },
-  { text: 'Plats', icon: UtensilsCrossed, href: '/foods' },
-  { text: 'Panier', icon: ShoppingCart, href: '/cart' },
-  { text: 'Commandes', icon: ClipboardList, href: '/orders' },
-  { text: 'Promotions', icon: Tag, href: '/promos' },
-  { text: 'Paiements', icon: CreditCard, href: '/payment' },
+  { text: 'Dashboard', icon: MdDashboard, href: '/dashboard' },
+  { text: 'Catégories', icon: MdGridOn, href: '/categories' },
+  { text: 'Plats', icon: MdRestaurant, href: '/foods' },
+  // { text: 'Panier', icon: MdShoppingCart, href: '/cart' },
+  { text: 'Commandes', icon: MdList, href: '/orders' },
+  { text: 'Livreurs', icon: MdLocalShipping, href: '/livreurs' },
+  { text: 'Promotions', icon: MdLocalOffer, href: '/promos' },
+  { text: 'Paiements', icon: MdCreditCard, href: '/payment' },
 ];
 
 function SidebarContent({ onItemClick }: { onItemClick?: () => void }) {
@@ -65,7 +56,7 @@ function SidebarContent({ onItemClick }: { onItemClick?: () => void }) {
           <span className="text-white/90 font-medium text-sm tracking-wide uppercase">
             EXAMPLE CLIENT - ASYST I
           </span>
-          <ChevronDown className="w-5 h-5 text-white/70" />
+          <FiChevronDown className="w-5 h-5 text-white/70" />
         </button>
       </div>
 
@@ -112,7 +103,7 @@ function SidebarContent({ onItemClick }: { onItemClick?: () => void }) {
           onClick={() => router.push('/setting')}
           className="w-full flex items-center cursor-pointer gap-4 px-4 py-3 hover:bg-white/5 rounded-xl transition-all"
         >
-           <Settings className="w-4 h-4 text-white/80" />
+           <MdSettings className="w-4 h-4 text-white/80" />
           <span className="text-white/80 text-[0.8rem]">
          Administration
           </span>
@@ -153,7 +144,7 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
       {/* Mobile Drawer */}
       <div
         className={`
-          fixed top-0 left-0 h-full z-50 transform transition-transform duration-300 ease-in-out
+          fixed top-0 left-0 h-full z-50 transform transition-transform duration-300 ease-in-out w-
           md:hidden
           ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
@@ -164,7 +155,7 @@ export default function Sidebar({ mobileOpen, onClose }: SidebarProps) {
             onClick={onClose}
             className="absolute top-4 right-4 p-2 rounded-lg hover:bg-white/10 transition-colors z-10"
           >
-            <X className="w-5 h-5 text-white" />
+            <FiX className="w-5 h-5 text-white" />
           </button>
           <SidebarContent onItemClick={onClose} />
         </div>

@@ -4,7 +4,7 @@ import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { IoHomeOutline } from 'react-icons/io5';
-import { ChevronRight } from 'lucide-react';
+import { FiChevronRight } from 'react-icons/fi';
 
 export default function Breadcrumb() {
   const pathname = usePathname();
@@ -43,7 +43,7 @@ export default function Breadcrumb() {
   const currentPage = breadcrumbs[breadcrumbs.length - 1];
 
   return (
-    <div className="mb-3 px-3 rounded-md mt-1 py-3">
+    <div className="mb-1 px-3 rounded-md mt-1 py-1">
       <div className="flex items-center justify-between">
         {/* Page Title */}
         <div>
@@ -64,7 +64,7 @@ export default function Breadcrumb() {
             <>
               {breadcrumbs.slice(1).map((breadcrumb, index) => (
                 <React.Fragment key={breadcrumb.href}>
-                  <ChevronRight className="w-4 h-4 text-gray-400" />
+                  <FiChevronRight className="w-4 h-4 text-gray-400" />
                   {index === breadcrumbs.length - 2 ? (
                     // Dernier élément (page actuelle)
                     <span className="text-primary font-semibold">

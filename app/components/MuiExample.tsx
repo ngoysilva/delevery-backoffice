@@ -8,10 +8,11 @@ import {
   Typography,
   Stack,
   Box,
-  TextField,
 } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
 import DeleteIcon from '@mui/icons-material/Delete';
+import { Input } from '@/app/components/ui/input';
+import { Textarea } from '@/app/components/ui/textarea';
 
 export default function MuiExample() {
   return (
@@ -48,24 +49,9 @@ export default function MuiExample() {
               Formulaire exemple
             </Typography>
             <Stack spacing={2}>
-              <TextField
-                label="Nom"
-                variant="outlined"
-                fullWidth
-              />
-              <TextField
-                label="Email"
-                variant="outlined"
-                type="email"
-                fullWidth
-              />
-              <TextField
-                label="Message"
-                variant="outlined"
-                multiline
-                rows={4}
-                fullWidth
-              />
+              <Input label="Nom" />
+              <Input label="Email" type="email" />
+              <Textarea label="Message" rows={4} />
               <Button variant="contained" color="primary">
                 Soumettre
               </Button>

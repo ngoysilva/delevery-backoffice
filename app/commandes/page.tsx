@@ -650,8 +650,6 @@ export default function CommandesPage() {
             <DataTable
               data={filteredOrders}
               columns={columns}
-              searchable={true}
-              searchPlaceholder="Rechercher par numéro, client ou email..."
               selectable={false}
               onRowClick={(order) => handleViewDetails(order)}
             />

@@ -1,5 +1,5 @@
 import { api } from './client';
-import { Country, Package, ExchangeRate, Tax, FoodCategory, FoodItem, CartItem, FoodOrder, Promo, PaymentMethod } from '@/app/types';
+import { Country, Package, ExchangeRate, Tax, FoodCategory, FoodItem, CartItem, FoodOrder, Promo, PaymentMethod, CategoryStats, Livreur } from '@/app/types';
 
 /**
  * Services API pour les pays
@@ -83,6 +83,10 @@ export const categoriesApi = {
   create: (data: { nom: string; image: string }) => api.post<FoodCategory>('/categories', data),
   update: (id: string, data: Partial<{ nom: string; image: string }>) => api.put<FoodCategory>(`/categories/${id}`, data),
   delete: (id: string) => api.delete(`/categories/${id}`),
+  getStats: () => api.get<CategoryStats>('/categories/stats'),
+  toggleStatus: (id: string, status: 'active' | 'suspended') =>
+    api.patch<FoodCategory>(`/categories/${id}/status`, { status }),
+  syncFoodCounts: () => api.post<null>('/categories/sync-food-counts'),
 };
 
 export const foodsApi = {
@@ -110,15 +114,26 @@ export const ordersApi = {
   getAll: (page = 1, limit = 50) => api.get<FoodOrder[]>(`/orders?page=${page}&limit=${limit}`),
   getById: (id: string) => api.get<FoodOrder>(`/orders/${id}`),
   create: (data: any) => api.post<FoodOrder>('/orders', data),
-  confirmDelivery: (id: string) => api.put<FoodOrder>(`/orders/${id}/confirm`),
+  updateStatus: (id: string, status?: string) => api.put<FoodOrder>(`/orders/${id}/status`, { status }),
+  assignDelivery: (id: string, deliveryPersonId: string) => api.put<FoodOrder>(`/orders/${id}/assign`, { deliveryPersonId }),
 };
 
 export const promosApi = {
-  getAll: () => api.get<Promo[]>('/promos'),
+  getAll: () => api.get<Promo[]>('/promos/list'),
   getById: (id: string) => api.get<Promo>(`/promos/${id}`),
   create: (data: Omit<Promo, '_id' | 'createdAt' | 'updatedAt'>) => api.post<Promo>('/promos', data),
   update: (id: string, data: Partial<Promo>) => api.put<Promo>(`/promos/${id}`, data),
   delete: (id: string) => api.delete(`/promos/${id}`),
+};
+
+export type LivreurCreatePayload = Pick<Livreur, 'name' | 'phone'> & Partial<Pick<Livreur, 'avatar' | 'address' | 'vehicleType' | 'cin' | 'notes' | 'isActive'>>;
+
+export const livreursApi = {
+  getAll: (page = 1, limit = 50) => api.get<Livreur[]>(`/livreurs?page=${page}&limit=${limit}`),
+  getById: (id: string) => api.get<Livreur>(`/livreurs/${id}`),
+  create: (data: LivreurCreatePayload) => api.post<Livreur>('/livreurs', data),
+  update: (id: string, data: Partial<LivreurCreatePayload>) => api.put<Livreur>(`/livreurs/${id}`, data),
+  delete: (id: string) => api.delete(`/livreurs/${id}`),
 };
 
 export const paymentMethodsApi = {

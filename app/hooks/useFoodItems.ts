@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { toast } from 'react-toastify';
 import { FoodItem } from '@/app/types';
 import { foodsApi } from '@/app/lib/api/endpoints';
 import { FOOD_ITEMS_DATA } from '@/app/constants';
@@ -30,7 +31,9 @@ export function useFoodItems() {
     try {
       await foodsApi.create(food);
       await fetchFoods();
+      toast.success('Plat ajouté avec succès');
     } catch {
+      toast.error('Erreur lors de l\'ajout du plat');
       const newFood: FoodItem = { ...food, _id: Date.now().toString(), createdAt: new Date().toISOString() };
       setFoods(prev => [...prev, newFood]);
     }
@@ -40,7 +43,9 @@ export function useFoodItems() {
     try {
       await foodsApi.update(id, updates);
       await fetchFoods();
+      toast.success('Plat modifié avec succès');
     } catch {
+      toast.error('Erreur lors de la modification du plat');
       setFoods(prev => prev.map(f => f._id === id ? { ...f, ...updates } : f));
     }
   };
@@ -49,7 +54,9 @@ export function useFoodItems() {
     try {
       await foodsApi.delete(id);
       await fetchFoods();
+      toast.success('Plat supprimé avec succès');
     } catch {
+      toast.error('Erreur lors de la suppression du plat');
       setFoods(prev => prev.filter(f => f._id !== id));
     }
   };

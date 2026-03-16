@@ -171,12 +171,24 @@ export interface KYCDocument {
 }
 
 // ==================== FOODDASH - CATEGORIES ====================
+export type CategoryStatus = 'active' | 'inactive' | 'suspended';
+
 export interface FoodCategory {
   _id: string;
   nom: string;
   image: string;
+  status: CategoryStatus;
+  foodCount: number;
   createdAt?: string;
   updatedAt?: string;
+}
+
+export interface CategoryStats {
+  total: number;
+  active: number;
+  inactive: number;
+  suspended: number;
+  totalFoods: number;
 }
 
 // ==================== FOODDASH - FOOD ITEMS ====================
@@ -238,9 +250,10 @@ export interface FoodOrder {
   total: number;
   paymentMethod: string;
   phoneNumber: string;
-  status: 'pending' | 'confirmed' | 'preparing' | 'delivered';
+  status: 'pending' | 'confirmed' | 'preparing' | 'en_route' | 'delivered';
   deliveryAddress: DeliveryAddress;
   restaurantLocation?: { latitude: number; longitude: number } | null;
+  deliveryPersonId?: string | { _id: string; name: string; phone: string; avatar?: string } | null;
   confirmedAt: string | null;
   deliveredAt: string | null;
   qrCode: string | null;
@@ -264,12 +277,33 @@ export interface Promo {
   updatedAt?: string;
 }
 
+// ==================== FOODDASH - LIVREURS ====================
+export type VehicleType = 'moto' | 'velo' | 'voiture';
+
+export interface Livreur {
+  _id: string;
+  name: string;
+  phone: string;
+  email?: string;
+  avatar: string | null;
+  role: 'delivery';
+  address?: string | null;
+  vehicleType?: VehicleType | null;
+  cin?: string | null;
+  notes?: string | null;
+  isActive?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
 // ==================== FOODDASH - PAYMENT METHODS ====================
 export interface PaymentMethod {
   _id: string;
   name: string;
-  color: string;
+  logo: string;
   type: string;
+  country: string;
+  countryCode: string;
   isActive: boolean;
   createdAt?: string;
   updatedAt?: string;

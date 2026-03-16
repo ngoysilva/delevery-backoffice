@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { toast } from 'react-toastify';
 import { PaymentMethod } from '@/app/types';
 import { paymentMethodsApi } from '@/app/lib/api/endpoints';
 import { PAYMENT_METHODS_DATA } from '@/app/constants';
@@ -30,7 +31,9 @@ export function usePaymentMethods() {
     try {
       await paymentMethodsApi.create(pm);
       await fetchPaymentMethods();
+      toast.success('Méthode de paiement ajoutée avec succès');
     } catch {
+      toast.error('Erreur lors de l\'ajout de la méthode de paiement');
       const newPm: PaymentMethod = { ...pm, _id: Date.now().toString(), createdAt: new Date().toISOString() };
       setPaymentMethods(prev => [...prev, newPm]);
     }
@@ -40,7 +43,9 @@ export function usePaymentMethods() {
     try {
       await paymentMethodsApi.update(id, updates);
       await fetchPaymentMethods();
+      toast.success('Méthode de paiement modifiée avec succès');
     } catch {
+      toast.error('Erreur lors de la modification');
       setPaymentMethods(prev => prev.map(pm => pm._id === id ? { ...pm, ...updates } : pm));
     }
   };
@@ -49,7 +54,9 @@ export function usePaymentMethods() {
     try {
       await paymentMethodsApi.delete(id);
       await fetchPaymentMethods();
+      toast.success('Méthode de paiement supprimée avec succès');
     } catch {
+      toast.error('Erreur lors de la suppression');
       setPaymentMethods(prev => prev.filter(pm => pm._id !== id));
     }
   };

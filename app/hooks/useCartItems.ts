@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { toast } from 'react-toastify';
 import { CartItem } from '@/app/types';
 import { cartApi } from '@/app/lib/api/endpoints';
 import { CART_ITEMS_DATA } from '@/app/constants';
@@ -31,7 +32,9 @@ export function useCartItems() {
     try {
       await cartApi.updateQuantity(id, { quantity });
       await fetchCart();
+      toast.success('Quantité mise à jour');
     } catch {
+      toast.error('Erreur lors de la mise à jour de la quantité');
       setCartItems(prev => prev.map(item => item._id === id ? { ...item, quantity } : item));
     }
   };
@@ -40,7 +43,9 @@ export function useCartItems() {
     try {
       await cartApi.removeItem(id);
       await fetchCart();
+      toast.success('Article retiré du panier');
     } catch {
+      toast.error('Erreur lors de la suppression de l\'article');
       setCartItems(prev => prev.filter(item => item._id !== id));
     }
   };
@@ -49,7 +54,9 @@ export function useCartItems() {
     try {
       await cartApi.clear();
       setCartItems([]);
+      toast.success('Panier vidé');
     } catch {
+      toast.error('Erreur lors du vidage du panier');
       setCartItems([]);
     }
   };

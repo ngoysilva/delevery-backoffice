@@ -12,10 +12,14 @@ import { FiSearch } from 'react-icons/fi';
 import { IoMdRefresh } from 'react-icons/io';
 import { Button, Typography } from '@mui/material';
 import ThreeDotsLoader from '../components/ThreeDotsLoader';
+import ConfirmDialog from '../components/ConfirmDialog';
 
 export default function CartPage() {
   const { cartItems, loading, cartTotal, updateQuantity, removeItem, clearCart, refetch } = useCartItems();
   const [searchQuery, setSearchQuery] = useState('');
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [confirmAction, setConfirmAction] = useState<() => void>(() => {});
+  const [confirmMsg, setConfirmMsg] = useState({ title: '', message: '' });
 
   const overviewStats = [
     { value: cartItems.length.toString(), label: 'Articles dans le panier', iconColor: 'text-slate-600', bgColor: 'bg-gray-800' },
@@ -27,8 +31,14 @@ export default function CartPage() {
     item.nom.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  const openConfirm = (title: string, message: string, action: () => void) => {
+    setConfirmMsg({ title, message });
+    setConfirmAction(() => action);
+    setConfirmOpen(true);
+  };
+
   const handleRemove = (id: string) => {
-    if (confirm('Supprimer cet article du panier ?')) removeItem(id);
+    openConfirm('Supprimer l\'article', 'Supprimer cet article du panier ?', () => removeItem(id));
   };
 
   const columns: Column<CartItem>[] = [
@@ -147,7 +157,7 @@ export default function CartPage() {
                 <Typography sx={{ textTransform: 'capitalize', fontSize: '0.7rem', padding: '2px', fontWeight: 700 }}>Actualiser</Typography>
               </Button>
               {cartItems.length > 0 && (
-                <Button size="small" variant="contained" color="error" startIcon={<Trash2 size={14} />} onClick={() => { if (confirm('Vider tout le panier ?')) clearCart(); }} sx={{ padding: '8px 17px' }}>
+                <Button size="small" variant="contained" color="error" startIcon={<Trash2 size={14} />} onClick={() => openConfirm('Vider le panier', 'Êtes-vous sûr de vouloir vider tout le panier ? Cette action est irréversible.', () => clearCart())} sx={{ padding: '8px 17px' }}>
                   <Typography sx={{ textTransform: 'capitalize', fontSize: '0.7rem', padding: '2px', fontWeight: 700 }}>Vider le panier</Typography>
                 </Button>
               )}
@@ -162,9 +172,19 @@ export default function CartPage() {
             <p className="text-xs text-gray-500 mt-1">Aucun article dans le panier</p>
           </div>
         ) : (
-          <DataTable data={filteredItems} columns={columns} searchable={false} selectable={false} />
+          <DataTable data={filteredItems} columns={columns} selectable={false} />
         )}
       </div>
+
+      <ConfirmDialog
+        open={confirmOpen}
+        onClose={() => setConfirmOpen(false)}
+        onConfirm={() => { confirmAction(); setConfirmOpen(false); }}
+        title={confirmMsg.title}
+        message={confirmMsg.message}
+        variant="danger"
+        confirmText="Supprimer"
+      />
     </MainLayout>
   );
 }

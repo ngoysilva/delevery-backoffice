@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Public_Sans } from "next/font/google";
 import "./globals.css";
 import ThemeRegistry from "./ThemeRegistry";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const publicSans = Public_Sans({
   subsets: ["latin"],
@@ -23,7 +25,10 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className={`${publicSans.variable} antialiased`}>
-        <ThemeRegistry>{children}</ThemeRegistry>
+        <ThemeRegistry>
+          {children}
+          <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} newestOnTop closeOnClick pauseOnHover theme="colored" />
+        </ThemeRegistry>
       </body>
     </html>
   );

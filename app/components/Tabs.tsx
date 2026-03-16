@@ -1,12 +1,11 @@
 'use client';
 
 import React, { useState, ReactNode } from 'react';
-import { LucideIcon } from 'lucide-react';
 
 export interface Tab {
   id: string;
   label: string;
-  icon?: LucideIcon;
+  icon?: React.ComponentType<{ className?: string; size?: number }>;
   content?: ReactNode;
   badge?: number | string;
 }
@@ -58,7 +57,6 @@ export const Tabs: React.FC<TabsProps> = ({
                 {Icon && (
                   <Icon 
                     className={`w-4 h-4 ${isActive ? 'text-gray-900' : 'text-gray-500'}`} 
-                    strokeWidth={2.5} 
                   />
                 )}
                 <span className='text-xs whitespace-nowrap'>{tab.label}</span>
