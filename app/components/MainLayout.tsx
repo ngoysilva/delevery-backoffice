@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Sidebar, { DRAWER_WIDTH } from './Sidebar';
 import Navbar from './Navbar';
@@ -11,11 +11,20 @@ interface MainLayoutProps {
 
 export default function MainLayout({ children }: MainLayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
   };
+
+  if (!mounted) {
+    return <div className="min-h-screen bg-gray-50" suppressHydrationWarning />;
+  }
 
   return (
     <div className="flex min-h-screen bg-gray-50">

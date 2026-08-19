@@ -19,7 +19,6 @@ import { Select as ShadcnSelect, SelectContent, SelectItem, SelectTrigger, Selec
 import ImageUpload from '../components/ImageUpload';
 import ThreeDotsLoader from '../components/ThreeDotsLoader';
 import ConfirmDialog from '../components/ConfirmDialog';
-import Image from 'next/image';
 import { toast } from 'react-toastify';
 import { getFirstMissingRequired, validateFormat, createKeyDownHandler } from '../lib/validation';
 
@@ -172,7 +171,7 @@ export default function LivreursPage() {
       render: (row) => (
         <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center">
           {row.avatar ? (
-            <Image src={row.avatar} alt={row.name} className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
+            <img src={row.avatar} alt={row.name} className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
           ) : (
               <FaUserAlt className="w-4 h-4 text-gray-400" />
           )}

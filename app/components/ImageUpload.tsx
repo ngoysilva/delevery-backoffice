@@ -4,7 +4,6 @@ import React, { useRef, useState, useCallback } from 'react';
 import { FiUpload, FiX, FiImage } from 'react-icons/fi';
 import { AiOutlineLoading } from 'react-icons/ai';
 import { uploadFile } from '@/app/lib/api/client';
-import Image from 'next/image';
 
 interface ImageUploadProps {
   value: string;
@@ -68,7 +67,8 @@ export default function ImageUpload({ value, onChange, folder = 'general', label
 
       {value ? (
         <div className="relative rounded overflow-hidden border border-[#5b7fb817] group" style={{ height }}>
-          <Image src={value} alt="Upload" className="w-full h-full object-cover" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={value} alt="Upload" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
             <button
               type="button"
